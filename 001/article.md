@@ -67,13 +67,16 @@ In December 2026 METR, an AI safety research organisation, published a [report i
 
 ![METR Chain of Thought](images/metr_cot.png)
 
-The chart shows that model 7, a new internal Anthropic model, has hugely improved its performance when not using CoT - METR estimated that it was equivalent to 1.9-3.6 years of progress at the previous rate of improvement relative to Mythos 5.2... The two models were developed only a couple months apart.
+The chart shows that model 7, a new internal Anthropic model, has hugely improved its performance when not using CoT - METR estimated that it was equivalent to 1.9-3.6 years of progress at the previous rate of improvement relative to Mythos 5.2... The two models were developed only a couple months apart. Researchers outside of Anthropic think this is mainly due to the use of looped transformers, which I will cover in another article.
+
+To give you an idea of how capable these models are becoming, METR estimated that, across most of the task sets they tested, Model 7 had a 50% chance of successfully completing tasks that would take a human expert several hours to complete. With its CoT disabled.
 
 If models continue on this trend of solving increasingly complicated problems without using their thinking notepad, they may be able to arrive at most solutions without every writing down intermediate steps - meaning there may simply be nothing written down for us to audit.
 
 
+## Some experts think we have less than 12 months of CoT audit left
 
-## Some experts think we have less than 12 months of CoT audi tleft
+So, what can we do? If an LLM can solve a problem that would take a human several hours to complete, without writing down its working, where is all of that reasoning taking place?
 
 
 
