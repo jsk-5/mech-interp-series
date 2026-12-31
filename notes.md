@@ -1,0 +1,13 @@
+How do we understand what LLMs are thinking?
+- As we developed LLMs we realised that introducing CoT improvd the performance of models
+- This had the added benefit of being able to audit various stages of a models thinking process
+- Examples of this
+- CoT audit is not perfect A chain of thought can help a model solve a problem and still leave out something that influenced its answer.
+- Examples of this
+    - Because we have built CoT monitoring into RL, models that hide their thinkinglearn to hide bad CoT reasoning 
+    - https://openai.com/index/chain-of-thought-monitoring/
+- Further more looped transformers are beginning to move more of a models thinking into latent space, reducing the effectiveness of CoT audit.
+- So instead of speaking out loud, they are doing more thinking in their head
+- Models that are becoming more competent while simultaneously becoming harder to read are a problem for AI safety.
+- So how do we get around this? 
+- Mech interp
