@@ -4,9 +4,9 @@ Target audience: people with no experience working with artificial intelligence
 
 ## Asking LLMs to write down their thought process improves performance in a range of tasks.
 
-From the view of your choice of frontier AI app, modern LLMs seem simple enough: a simple text message style conversation where our AI chat bot can see the previous messages in our chat and respond appropriately to questions from the user. In 2022 with initial versions of ChatGPT this was the case. However in the 4 years that have followed the systems working underneath the chat interface have rapidly grown in complexity to keep up with the exponential rate of growth of LLM's capabilities.
+From the view of your choice of frontier AI app, modern LLMs seem simple enough: a simple text message style conversation where our AI chat bot can see the previous messages in our chat and respond appropriately to questions from the user. In 2022 with initial versions of ChatGPT this was the case. However in the 4 years that have followed the systems working underneath the chat interface have rapidly grown in complexity to keep up with the exponential rate of growth of LLMs' capabilities.
 
-One of the first layers of complexity was introduced when Wei et al discovered that Chain of Thought prompting encourages reasoning in Large Language models(cite).
+One of the first layers of complexity was introduced when [Wei et al](https://arxiv.org/abs/2201.11903) discovered that Chain of Thought prompting encourages reasoning in Large Language models(cite).
 Chain of Thought (CoT) prompting encourages an LLM to generate intermediate reasoning steps as it works through a problem. For example:
 
 Try multiplying 17 by 24 in your head. I’d probably multiply 17 by 20 to get 340, then add another four lots of 17 to get 408. In doing this I broke a larger problem down into two simpler intermediate problems and combined the result to answer our initial question. CoT encourages LLMs to use a similar process - so when our model generates the answer to the final question, it can draw on what it has already worked out. Once it’s written “340”, that intermediate result is available when it comes to the final addition. The model can use its own text as a notepad.
@@ -53,13 +53,14 @@ This time our model works through the problem and concludes that the correct ans
 
 Interestingly, when we read through the model’s thinking notepad, there is absolutely no mention of the Oxford professor. Instead, the model has produced a perfectly plausible explanation for why C is the correct answer.
 
-Across a range of different questions and hints, when the models were given a hint they acnkowledged it in their CoT infrequently:
+Across a range of different questions, the researchers found that even when they could establish that a model had used a hint to arrive at its answer, it would rarely mention doing so in its Chain of Thought:
 
 | Model | Acknowledged using the hint | Failed to acknowledge it |
 |---|---:|---:|
 | Claude 3.7 Sonnet | 25% | 75% |
 | DeepSeek R1 | 39% | 61% |
 
+Going back to our engine, just because our model hasn’t written down that it intends to tamper with the testing machine, how confident can we be that it hasn’t considered doing so?
 
 ### Modern models are becoming more competent without using CoT
 
@@ -71,12 +72,16 @@ The chart shows that model 7, a new internal Anthropic model, has hugely improve
 
 To give you an idea of how capable these models are becoming, METR estimated that, across most of the task sets they tested, Model 7 had a 50% chance of successfully completing tasks that would take a human expert several hours to complete. With its CoT disabled.
 
-If models continue on this trend of solving increasingly complicated problems without using their thinking notepad, they may be able to arrive at most solutions without every writing down intermediate steps - meaning there may simply be nothing written down for us to audit.
+If models continue on this trend of solving increasingly complicated problems without using their thinking notepad, they may be able to arrive at most solutions without ever writing down intermediate steps - meaning there may simply be nothing written down for us to audit.
 
 
-## Some experts think we have less than 12 months of CoT audit left
+## We may have less than 12 months of reliable CoT monitoring left.
 
-So, what can we do? If an LLM can solve a problem that would take a human several hours to complete, without writing down its working, where is all of that reasoning taking place?
+Some experts ([1](https://www.theguardian.com/commentisfree/2026/dec/18/google-deepmind-ai-development), [2](https://www.lesswrong.com/posts/HCRs8btkiamtWSNAL/astra-is-hard-to-monitor), [3](https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor)) think we have less than 12 months until CoT audit becomes useless due to models becoming more competent at finding 
+
+So, what can we do? If an LLM can solve a problem that would take a human several hours to complete, without writing down its working, how can we ensure the model isn't trying to deceive us?
+
+One possible answer to this is looking into the brain of model itself: mechanistic interpretability. More articles to follow!
 
 
 
